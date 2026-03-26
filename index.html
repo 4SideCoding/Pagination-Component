@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Pagination</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 50px 20px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .pagination-container {
+        width: 400px;
+        text-align: center;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .content {
+        margin-bottom: 20px;
+        min-height: 80px;
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+
+      .pagination button {
+        padding: 8px 12px;
+        border: none;
+        background: #f0f0f0;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: 0.3s;
+      }
+
+      .pagination button:hover {
+        background: #ddd;
+      }
+
+      .pagination button.active {
+        background: #007bff;
+        color: #fff;
+      }
+
+      .pagination button:disabled {
+        background: #eee;
+        color: #aaa;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagination-container">
+      <div class="content" id="content">Page 1 content goes here.</div>
+
+      <div class="pagination" id="pagination">
+        <button id="prev">Prev</button>
+        <button class="page-number active" data-page="1">1</button>
+        <button class="page-number" data-page="2">2</button>
+        <button class="page-number" data-page="3">3</button>
+        <button class="page-number" data-page="4">4</button>
+        <button class="page-number" data-page="5">5</button>
+        <button id="next">Next</button>
+      </div>
+    </div>
+
+    <script>
+      const content = document.getElementById("content");
+      const pageButtons = document.querySelectorAll(".page-number");
+      const prevBtn = document.getElementById("prev");
+      const nextBtn = document.getElementById("next");
+
+      let currentPage = 1;
+      const totalPages = pageButtons.length;
+
+      const pageContents = [
+        "Page 1 content goes here.",
+        "This is the content for page 2.",
+        "Here is what page 3 contains.",
+        "Page 4 has some different content.",
+        "Finally, this is page 5 content.",
+      ];
+
+      function updateContent(page) {
+        content.textContent = pageContents[page - 1];
+
+        pageButtons.forEach((btn) => btn.classList.remove("active"));
+        document
+          .querySelector(`.page-number[data-page="${page}"]`)
+          .classList.add("active");
+
+        prevBtn.disabled = page === 1;
+        nextBtn.disabled = page === totalPages;
+      }
+
+      pageButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentPage = parseInt(btn.dataset.page);
+          updateContent(currentPage);
+        });
+      });
+
+      prevBtn.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          updateContent(currentPage);
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          updateContent(currentPage);
+        }
+      });
+
+      updateContent(currentPage);
+    </script>
+  </body>
+</html>
